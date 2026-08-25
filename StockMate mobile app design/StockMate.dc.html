@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:#eceef1;font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:#2b54d3;text-decoration:none}
+  a:hover{color:#2444b0}
+  input,select,textarea,button{font-family:inherit}
+  input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid #2b54d3;outline-offset:2px}
+  ::selection{background:#dbe4fb}
+  @keyframes sm-up{from{transform:translateY(14px);opacity:0}to{transform:translateY(0);opacity:1}}
+  @keyframes sm-toast{from{transform:translateY(-10px);opacity:0}to{transform:translateY(0);opacity:1}}
+  @keyframes sm-fade{from{opacity:0}to{opacity:1}}
+  .sm-scroll{scrollbar-width:none}
+  .sm-scroll::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:18px;padding:34px 20px 48px;box-sizing:border-box">
+  <div style="display:flex;align-items:baseline;gap:10px;width:428px;max-width:100%">
+    <span style="font:800 13px/1 Manrope,sans-serif;letter-spacing:-0.01em;color:#14181f">StockMate</span>
+    <span style="font:500 11px/1 ui-monospace,Menlo,monospace;color:#8b939f">UI reference · interactive</span>
+  </div>
+
+  <x-import component-from-global-scope="AndroidDevice" from="./android-frame.jsx" width="{{ 412 }}" height="{{ 892 }}" hint-size="412px,892px">
+    <div style="height:100%;display:flex;flex-direction:column;background:#f5f6f8;position:relative;overflow:hidden">
+
+      <sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
+        <div class="sm-scroll" style="flex:1;overflow:auto;background:#ffffff;display:flex;flex-direction:column;padding:0 24px">
+          <div style="height:64px"></div>
+          <div style="width:60px;height:60px;border-radius:18px;background:#2b54d3;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(43,84,211,0.28)">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"></path><path d="M3 7.5 12 12l9-4.5"></path><path d="M12 12v9"></path></svg>
+          </div>
+          <h1 style="margin:22px 0 6px;font:800 30px/1.1 Manrope,sans-serif;letter-spacing:-0.03em;color:#14181f">StockMate</h1>
+          <p style="margin:0 0 32px;font:500 14px/1.5 Manrope,sans-serif;color:#5b6472">Inventory and stock for your shop — nothing you don't need.</p>
+
+          <label style="font:600 12px/1 Manrope,sans-serif;color:#5b6472;margin-bottom:8px;display:block">Email</label>
+          <input type="email" value="{{ v.email }}" onChange="{{ h.email }}" placeholder="you@shop.com" style="height:52px;border:1.5px solid #e6e9ee;border-radius:14px;background:#fbfbfc;padding:0 15px;font:500 15px Manrope,sans-serif;color:#14181f;box-sizing:border-box;width:100%;margin-bottom:16px">
+
+          <label style="font:600 12px/1 Manrope,sans-serif;color:#5b6472;margin-bottom:8px;display:block">Password</label>
+          <div style="position:relative;margin-bottom:10px">
+            <input type="{{ v.passType }}" value="{{ v.pass }}" onChange="{{ h.pass }}" placeholder="••••••••" style="height:52px;border:1.5px solid #e6e9ee;border-radius:14px;background:#fbfbfc;padding:0 48px 0 15px;font:500 15px Manrope,sans-serif;color:#14181f;box-sizing:border-box;width:100%">
+            <button onClick="{{ a.togglePass }}" aria-label="Show or hide password" style="position:absolute;right:6px;top:6px;width:40px;height:40px;border:0;background:transparent;border-radius:12px;color:#5b6472;display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:#f0f2f6">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            </button>
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-bottom:22px"><a href="#" onClick="{{ a.forgot }}" style="font:600 13px Manrope,sans-serif">Forgot password?</a></div>
+
+          <sc-if value="{{ v.loginError }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;gap:9px;align-items:flex-start;background:#fbe9e7;border-radius:12px;padding:12px 14px;margin-bottom:18px">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c0362c" stroke-width="2" stroke-linecap="round" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>
+              <span style="font:600 13px/1.4 Manrope,sans-serif;color:#8f2a22">{{ v.loginError }}</span>
+            </div>
+          </sc-if>
+
+          <button onClick="{{ a.login }}" style="height:54px;border:0;border-radius:14px;background:#2b54d3;color:#ffffff;font:700 15px Manrope,sans-serif;cursor:pointer;box-shadow:0 6px 16px rgba(43,84,211,0.24)" style-hover="background:#2444b0">Log in</button>
+          <p style="margin:auto 0 26px;padding-top:28px;font:500 12px/1.5 Manrope,sans-serif;color:#8b939f">Demo prototype — any email and password of 4+ characters will sign you in.</p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isApp }}" hint-placeholder-val="{{ false }}">
+        <div style="height:100%;display:flex;flex-direction:column">
+
+          <sc-if value="{{ bar.back }}" hint-placeholder-val="{{ false }}">
+            <div style="flex:none;height:60px;display:flex;align-items:center;gap:6px;padding:0 8px 0 6px;background:#ffffff;border-bottom:1px solid #e6e9ee">
+              <button onClick="{{ a.back }}" aria-label="Back" style="width:44px;height:44px;border:0;background:transparent;border-radius:14px;color:#14181f;display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:#f0f2f6">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>
+              </button>
+              <span style="font:700 17px Manrope,sans-serif;letter-spacing:-0.01em;color:#14181f">{{ bar.title }}</span>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isDashboard }}" hint-placeholder-val="{{ false }}">
+            <div class="sm-scroll" style="flex:1;overflow:auto">
+              <div style="background:#ffffff;padding:22px 20px 20px;border-bottom:1px solid #e6e9ee;display:flex;align-items:center;gap:14px">
+                <div style="flex:1;min-width:0">
+                  <div style="font:600 13px Manrope,sans-serif;color:#5b6472">Good morning,</div>
+                  <div style="font:800 22px/1.2 Manrope,sans-serif;letter-spacing:-0.02em;color:#14181f;margin-top:2px">Ravi Kumar</div>
+                </div>
+                <button onClick="{{ a.goProfile }}" style="width:44px;height:44px;border-radius:50%;border:0;background:#dbe4fb;color:#2444b0;font:700 15px Manrope,sans-serif;cursor:pointer">RK</button>
+              </div>
+
+              <div style="padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                <div style="background:#ffffff;border:1px solid #e6e9ee;border-radius:18px;padding:16px">
+                  <div style="font:600 12px Manrope,sans-serif;color:#5b6472">Total products</div>
+                  <div style="font:800 28px/1.1 Manrope,sans-serif;letter-spacing:-0.03em;color:#14181f;margin-top:8px">{{ stats.products }}</div>
+                </div>
+                <div style="background:#ffffff;border:1px solid #e6e9ee;border-radius:18px;padding:16px">
+                  <div style="font:600 12px Manrope,sans-serif;color:#5b6472">Total stock</div>
+                  <div style="font:800 28px/1.1 Manrope,sans-serif;letter-spacing:-0.03em;color:#14181f;margin-top:8px">{{ stats.stock }}</div>
+                </div>
+                <div style="background:#fdf1dc;border:1px solid #f3e2c2;border-radius:18px;padding:16px">
+                  <div style="font:600 12px Manrope,sans-serif;color:#7a5100">Low stock</div>
+                  <div style="font:800 28px/1.1 Manrope,sans-serif;letter-spacing:-0.03em;color:#7a5100;margin-top:8px">{{ stats.low }}</div>
+                </div>
+                <div style="background:#ffffff;border:1px solid #e6e9ee;border-radius:18px;padding:16px">
+                  <div style="font:600 12px Manrope,sans-serif;color:#5b6472">Today's changes</div>
+                  <div style="font:800 28px/1.1 Manrope,sans-serif;letter-spacing:-0.03em;color:#14181f;margin-top:8px">{{ stats.today }}</div>
+                </div>
+              </div>
+
+              <sc-if value="{{ showLowStockBanner }}" hint-placeholder-val="{{ true }}">
+                <div style="margin:0 16px 16px;display:flex;align-items:center;gap:12px;background:#ffffff;border:1px solid #e6e9ee;border-left:4px solid #d08a00;border-radius:16px;padding:14px 14px 14px 13px">
+                  <span style="flex:1;font:600 13px/1.4 Manrope,sans-serif;color:#14181f">{{ stats.lowLabel }}</span>
+                  <button onClick="{{ a.goLowStock }}" style="border:0;background:#fdf1dc;color:#7a5100;font:700 12px Manrope,sans-serif;border-radius:10px;padding:9px 12px;cursor:pointer" style-hover="background:#f7e6c8">Review</button>
+                </div>
+              </sc-if>
+
+              <div style="padding:0 16px 8px;display:flex;gap:12px">
+                <button onClick="{{ a.quickIn }}" style="flex:1;height:48px;border:0;border-radius:14px;background:#2b54d3;color:#ffffff;font:700 14px Manrope,sans-serif;cursor:pointer" style-hover="background:#2444b0">Stock in</button>
+                <button onClick="{{ a.startAdd }}" style="flex:1;height:48px;border:1.5px solid #d7dce4;border-radius:14px;background:#ffffff;color:#14181f;font:700 14px Manrope,sans-serif;cursor:pointer" style-hover="background:#f0f2f6">Add product</button>
+              </div>
+
+              <div style="padding:20px 16px 24px">
+                <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px">
+                  <h2 style="margin:0;font:800 15px Manrope,sans-serif;letter-spacing:-0.01em;color:#14181f">Recent activity</h2>
+                  <button onClick="{{ a.goStock }}" style="border:0;background:transparent;color:#2b54d3;font:700 12px Manrope,sans-serif;cursor:pointer;padding:4px">See all</button>
+                </div>
+                <div style="background:#ffffff;border:1px solid #e6e9ee;border-radius:18px;overflow:hidden">
+                  <sc-for list="{{ activity }}" as="t" hint-placeholder-count="4">
+                    <div style="display:flex;align-items:center;gap:12px;padding:13px 14px;border-top:1px solid #f0f2f6">
+                      <div style="width:34px;height:34px;border-radius:11px;background:{{ t.tint }};color:{{ t.fg }};display:flex;align-items:center;justify-content:center;font:800 13px Manrope,sans-serif">{{ t.sign }}</div>
+                      <div style="flex:1;min-width:0">
+                        <div style="font:600 13.5px Manrope,sans-serif;color:#14181f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.name }}</div>
+                        <div style="font:500 11.5px Manrope,sans-serif;color:#8b939f;margin-top:2px">{{ t.meta }}</div>
+                      </div>
+                      <div style="font:800 14px Manrope,sans-serif;color:{{ t.fg }}">{{ t.qtyLabel }}</div>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isProducts }}" hint-placeholder-val="{{ false }}">
+            <div class="sm-scroll" style="flex:1;overflow:auto">
+              <div style="background:#ffffff;padding:20px 16px 14px;border-bottom:1px solid #e6e9ee">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+                  <h1 style="margin:0;flex:1;font:800 24px/1 Manrope,sans-serif;letter-spacing:-0.02em;color:#14181f">Products</h1>
+                  <button onClick="{{ a.startAdd }}" style="display:flex;align-items:center;gap:6px;height:40px;border:0;border-radius:12px;background:#2b54d3;color:#ffffff;font:700 13px Manrope,sans-serif;padding:0 13px;cursor:pointer" style-hover="background:#2444b0">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>Add
+                  </button>
+                </div>
+                <div style="display:flex;gap:10px">
+                  <div style="flex:1;display:flex;align-items:center;gap:9px;height:44px;background:#f0f2f6;border-radius:13px;padding:0 13px">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8b939f" stroke-width="2" stroke-linecap="round" style="flex:none"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+                    <input value="{{ v.query }}" onChange="{{ h.query }}" placeholder="Search name or SKU" style="flex:1;min-width:0;border:0;background:transparent;font:500 14px Manrope,sans-serif;color:#14181f">
+                  </div>
+                  <button onClick="{{ a.openFilter }}" aria-label="Filter" style="width:44px;height:44px;border:1.5px solid #d7dce4;background:#ffffff;border-radius:13px;color:#14181f;display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:#f0f2f6">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18"></path><path d="M7 12h10"></path><path d="M10 18h4"></path></svg>
+                  </button>
+                </div>
+                <div style="font:600 12px Manrope,sans-serif;color:#8b939f;margin-top:12px">{{ v.resultLabel }}</div>
+              </div>
+
+              <div style="padding:14px 16px 24px;display:flex;flex-direction:column;gap:12px">
+                <sc-for list="{{ list }}" as="p" hint-placeholder-count="4">
+                  <button onClick="{{ p.open }}" style="display:flex;align-items:center;gap:13px;text-align:left;background:#ffffff;border:1px solid #e6e9ee;border-radius:18px;padding:13px;cursor:pointer" style-hover="border-color:#c3cbd8">
+                    <div style="flex:none;width:52px;height:52px;border-radius:14px;background:{{ p.tint }};color:{{ p.mono }};display:flex;align-items:center;justify-content:center;font:800 15px Manrope,sans-serif">{{ p.initials }}</div>
+                    <div style="flex:1;min-width:0">
+                      <div style="font:700 14.5px Manrope,sans-serif;color:#14181f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</div>
+                      <div style="font:500 11.5px ui-monospace,Menlo,monospace;color:#8b939f;margin-top:3px">{{ p.sku }}</div>
+                      <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
+                        <span style="font:700 13px Manrope,sans-serif;color:#14181f">{{ p.priceLabel }}</span>
+                        <span style="width:3px;height:3px;border-radius:50%;background:#c3cbd8"></span>
+                        <span style="font:600 12.5px Manrope,sans-serif;color:#5b6472">{{ p.stockLabel }}</span>
+                      </div>
+                    </div>
+                    <span style="flex:none;align-self:flex-start;font:700 11px Manrope,sans-serif;color:{{ p.statusFg }};background:{{ p.statusBg }};border-radius:8px;padding:5px 8px">{{ p.status }}</span>
+                  </button>
+                </sc-for>
+                <sc-if value="{{ v.empty }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:48px 24px">
+                    <div style="width:64px;height:64px;border-radius:20px;background:#eceef1;display:flex;align-items:center;justify-content:center;color:#8b939f">
+                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+                    </div>
+                    <div style="font:800 16px Manrope,sans-serif;color:#14181f;margin-top:16px">No products found</div>
+                    <div style="font:500 13px/1.5 Manrope,sans-serif;color:#8b939f;margin-top:6px">Try a different name, SKU or filter.</div>
+                    <button onClick="{{ a.clearSearch }}" style="margin-top:18px;height:42px;border:1.5px solid #d7dce4;background:#ffffff;border-radius:12px;padding:0 16px;font:700 13px Manrope,sans-serif;color:#14181f;cursor:pointer" style-hover="background:#f0f2f6">Clear search</button>
+                  </div>
+                </sc-if>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isDetails }}" hint-placeholder-val="{{ false }}">
+            <div class="sm-scroll" style="flex:1;overflow:auto">
+              <div style="height:176px;background:repeating-linear-gradient(135deg,#e8ebef 0 9px,#f2f4f7 9px 18px);display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px">
+                <span style="font:500 10.5px ui-monospace,Menlo,monospace;color:#8b939f;background:#ffffff;border-radius:6px;padding:4px 8px">product shot</span>
+              </div>
+              <div style="padding:18px 16px 0">
+                <div style="display:flex;align-items:flex-start;gap:12px">
+                  <h1 style="margin:0;flex:1;font:800 22px/1.25 Manrope,sans-serif;letter-spacing:-0.02em;color:#14181f">{{ d.name }}</h1>
+                  <span style="flex:none;margin-top:3px;font:700 11px Manrope,sans-serif;color:{{ d.statusFg }};background:{{ d.statusBg }};border-radius:8px;padding:5px 9px">{{ d.status }}</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:9px;margin-top:8px">
+                  <span style="font:500 12px ui-monospace,Menlo,monospace;color:#5b6472;background:#eceef1;border-radius:7px;padding:4px 8px">{{ d.sku }}</span>
+                  <span style="font:600 12px Manrope,sans-serif;color:#8b939f">{{ d.category }}</span>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:18px">
+                  <div style="background:#ffffff;border:1px solid #e6e9ee;border-radius:16px;padding:13px">
+                    <div style="font:600 11px Manrope,sans-serif;color:#8b939f">Price</div>
+                    <div style="font:800 18px Manrope,sans-serif;color:#14181f;margin-top:6px;letter-spacing:-0.02em">{{ d.priceLabel }}</div>
+                  </div>
+                  <div style="background:#ffffff;border:1px solid #e6e9ee;border-radius:16px;padding:13px">
+                    <div style="font:600 11px Manrope,sans-serif;color:#8b939f">In stock</div>
+                    <div style="font:800 18px Manrope,sans-serif;color:{{ d.statusFg }};margin-top:6px;letter-spacing:-0.02em">{{ d.stock }}</div>
+                  </div>
+                  <div style="background:#ffffff;border:1px solid #e6e9ee;border-radius:16px;padding:13px">
+                    <div style="font:600 11px Manrope,sans-serif;color:#8b939f">Min level</div>
+                    <div style="font:800 18px Manrope,sans-serif;color:#14181f;margin-top:6px;letter-spacing:-0.02em">{{ d.min }}</div>
+                  </div>
+                </div>
+
+                <p style="font:500 13.5px/1.6 Manrope,sans-serif;color:#5b6472;margin:18px 0 0;text-wrap:pretty">{{ d.desc }}</p>
+
+                <div style="display:flex;gap:10px;margin-top:20px">
+                  <button onClick="{{ a.detailIn }}" style="flex:1;height:48px;border:0;border-radius:14px;background:#e6f4ec;color:#0f6b45;font:700 13.5px Manrope,sans-serif;cursor:pointer" style-hover="background:#d7ecdf">Add stock</button>
+                  <button onClick="{{ a.detailOut }}" style="flex:1;height:48px;border:0;border-radius:14px;background:#fbe9e7;color:#a52f26;font:700 13.5px Manrope,sans-serif;cursor:pointer" style-hover="background:#f6dcd8">Remove stock</button>
+                </div>
+                <button onClick="{{ a.startEdit }}" style="width:100%;height:48px;margin-top:10px;border:1.5px solid #d7dce4;border-radius:14px;background:#ffffff;color:#14181f;font:700 13.5px Manrope,sans-serif;cursor:pointer" style-hover="background:#f0f2f6">Edit product</button>
+
+                <h2 style="margin:26px 0 10px;font:800 15px Manrope,sans-serif;color:#14181f">Recent stock activity</h2>
+                <div style="background:#ffffff;border:1px solid #e6e9ee;border-radius:18px;overflow:hidden;margin-bottom:26px">
+                  <sc-for list="{{ d.history }}" as="r" hint-placeholder-count="4">
+                    <div style="display:flex;align-items:center;justify-content:space-between;padding:13px 14px;border-top:1px solid #f0f2f6">
+                      <div>
+                        <div style="font:600 13px Manrope,sans-serif;color:#14181f">{{ r.when }}</div>
+                        <div style="font:500 11.5px Manrope,sans-serif;color:#8b939f;margin-top:2px">{{ r.reason }}</div>
+                      </div>
+                      <div style="font:800 14px Manrope,sans-serif;color:{{ r.fg }}">{{ r.qtyLabel }}</div>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isForm }}" hint-placeholder-val="{{ false }}">
+            <div class="sm-scroll" style="flex:1;overflow:auto;padding:18px 16px 20px">
+              <div style="display:flex;gap:14px;align-items:center;background:#ffffff;border:1px solid #e6e9ee;border-radius:18px;padding:14px">
+                <div style="width:64px;height:64px;border-radius:16px;background:repeating-linear-gradient(135deg,#e8ebef 0 8px,#f2f4f7 8px 16px);display:flex;align-items:center;justify-content:center;color:#8b939f">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="m6 16 4-4 3 3 2-2 3 3"></path></svg>
+                </div>
+                <div style="flex:1;min-width:0">
+                  <div style="font:700 13.5px Manrope,sans-serif;color:#14181f">Product photo</div>
+                  <div style="font:500 11.5px Manrope,sans-serif;color:#8b939f;margin-top:3px">Optional · square image</div>
+                </div>
+                <button onClick="{{ a.photo }}" style="border:1.5px solid #d7dce4;background:#ffffff;border-radius:11px;height:38px;padding:0 13px;font:700 12.5px Manrope,sans-serif;color:#14181f;cursor:pointer" style-hover="background:#f0f2f6">Upload</button>
+              </div>
+
+              <label style="display:block;font:600 12px Manrope,sans-serif;color:#5b6472;margin:20px 0 8px">Product name</label>
+              <input value="{{ f.name }}" onChange="{{ h.fName }}" placeholder="e.g. Coca Cola 500ml" style="width:100%;height:50px;box-sizing:border-box;border:1.5px solid {{ f.nameBorder }};border-radius:14px;background:#ffffff;padding:0 14px;font:500 14.5px Manrope,sans-serif;color:#14181f">
+              <sc-if value="{{ f.nameError }}" hint-placeholder-val="{{ false }}"><div style="font:600 11.5px Manrope,sans-serif;color:#c0362c;margin-top:7px">{{ f.nameError }}</div></sc-if>
+
+              <div style="display:flex;gap:12px;margin-top:16px">
+                <div style="flex:1;min-width:0">
+                  <label style="display:block;font:600 12px Manrope,sans-serif;color:#5b6472;margin-bottom:8px">SKU</label>
+                  <input value="{{ f.sku }}" onChange="{{ h.fSku }}" placeholder="COKE500" style="width:100%;height:50px;box-sizing:border-box;border:1.5px solid {{ f.skuBorder }};border-radius:14px;background:#ffffff;padding:0 14px;font:600 13.5px ui-monospace,Menlo,monospace;color:#14181f">
+                </div>
+                <div style="flex:1;min-width:0">
+                  <label style="display:block;font:600 12px Manrope,sans-serif;color:#5b6472;margin-bottom:8px">Category</label>
+                  <select value="{{ f.category }}" onChange="{{ h.fCat }}" style="width:100%;height:50px;box-sizing:border-box;border:1.5px solid #e6e9ee;border-radius:14px;background:#ffffff;padding:0 10px;font:500 14px Manrope,sans-serif;color:#14181f;appearance:none">
+                    <option value="Beverages">Beverages</option>
+                    <option value="Water">Water</option>
+                    <option value="Juices">Juices</option>
+                    <option value="Snacks">Snacks</option>
+                  </select>
+                </div>
+              </div>
+              <sc-if value="{{ f.skuError }}" hint-placeholder-val="{{ false }}"><div style="font:600 11.5px Manrope,sans-serif;color:#c0362c;margin-top:7px">{{ f.skuError }}</div></sc-if>
+
+              <label style="display:block;font:600 12px Manrope,sans-serif;color:#5b6472;margin:16px 0 8px">Selling price</label>
+              <div style="position:relative">
+                <span style="position:absolute;left:14px;top:15px;font:700 14.5px Manrope,sans-serif;color:#8b939f">{{ currency }}</span>
+                <input value="{{ f.price }}" onChange="{{ h.fPrice }}" inputMode="decimal" placeholder="40" style="width:100%;height:50px;box-sizing:border-box;border:1.5px solid {{ f.priceBorder }};border-radius:14px;background:#ffffff;padding:0 14px 0 34px;font:600 14.5px Manrope,sans-serif;color:#14181f">
+              </div>
+              <sc-if value="{{ f.priceError }}" hint-placeholder-val="{{ false }}"><div style="font:600 11.5px Manrope,sans-serif;color:#c0362c;margin-top:7px">{{ f.priceError }}</div></sc-if>
+
+              <div style="display:flex;gap:12px;margin-top:16px">
+                <div style="flex:1;min-width:0">
+                  <label style="display:block;font:600 12px Manrope,sans-serif;color:#5b6472;margin-bottom:8px">Current stock</label>
+                  <input value="{{ f.stock }}" onChange="{{ h.fStock }}" inputMode="numeric" placeholder="0" style="width:100%;height:50px;box-sizing:border-box;border:1.5px solid #e6e9ee;border-radius:14px;background:#ffffff;padding:0 14px;font:600 14.5px Manrope,sans-serif;color:#14181f">
+                </div>
+                <div style="flex:1;min-width:0">
+                  <label style="display:block;font:600 12px Manrope,sans-serif;color:#5b6472;margin-bottom:8px">Minimum stock</label>
+                  <input value="{{ f.min }}" onChange="{{ h.fMin }}" inputMode="numeric" placeholder="0" style="width:100%;height:50px;box-sizing:border-box;border:1.5px solid #e6e9ee;border-radius:14px;background:#ffffff;padding:0 14px;font:600 14.5px Manrope,sans-serif;color:#14181f">
+                </div>
+              </div>
+
+              <label style="display:block;font:600 12px Manrope,sans-serif;color:#5b6472;margin:16px 0 8px">Description</label>
+              <textarea value="{{ f.desc }}" onChange="{{ h.fDesc }}" rows="3" placeholder="Short note about the product" style="width:100%;box-sizing:border-box;border:1.5px solid #e6e9ee;border-radius:14px;background:#ffffff;padding:12px 14px;font:500 14px/1.5 Manrope,sans-serif;color:#14181f;resize:none"></textarea>
+            </div>
+            <div style="flex:none;display:flex;gap:12px;padding:12px 16px 16px;background:#ffffff;border-top:1px solid #e6e9ee">
+              <button onClick="{{ a.back }}" style="flex:1;height:50px;border:1.5px solid #d7dce4;border-radius:14px;background:#ffffff;color:#14181f;font:700 14px Manrope,sans-serif;cursor:pointer" style-hover="background:#f0f2f6">Cancel</button>
+              <button onClick="{{ a.saveProduct }}" style="flex:1.4;height:50px;border:0;border-radius:14px;background:#2b54d3;color:#ffffff;font:700 14px Manrope,sans-serif;cursor:pointer" style-hover="background:#2444b0">Save product</button>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isStock }}" hint-placeholder-val="{{ false }}">
+            <div class="sm-scroll" style="flex:1;overflow:auto">
+              <div style="background:#ffffff;padding:20px 16px 16px;border-bottom:1px solid #e6e9ee">
+                <h1 style="margin:0 0 14px;font:800 24px/1 Manrope,sans-serif;letter-spacing:-0.02em;color:#14181f">Stock</h1>
+                <div style="display:flex;background:#f5f6f8;border-radius:16px;padding:14px 4px">
+                  <div style="flex:1;text-align:center">
+                    <div style="font:800 20px Manrope,sans-serif;color:#14181f;letter-spacing:-0.02em">{{ stats.stock }}</div>
+                    <div style="font:600 11px Manrope,sans-serif;color:#8b939f;margin-top:4px">Units on hand</div>
+                  </div>
+                  <div style="width:1px;background:#e6e9ee"></div>
+                  <div style="flex:1;text-align:center">
+                    <div style="font:800 20px Manrope,sans-serif;color:#0f6b45;letter-spacing:-0.02em">{{ stats.inToday }}</div>
+                    <div style="font:600 11px Manrope,sans-serif;color:#8b939f;margin-top:4px">In today</div>
+                  </div>
+                  <div style="width:1px;background:#e6e9ee"></div>
+                  <div style="flex:1;text-align:center">
+                    <div style="font:800 20px Manrope,sans-serif;color:#a52f26;letter-spacing:-0.02em">{{ stats.outToday }}</div>
+                    <div style="font:600 11px Manrope,sans-serif;color:#8b939f;margin-top:4px">Out today</div>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:9px;height:44px;background:#f0f2f6;border-radius:13px;padding:0 13px;margin-top:14px">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8b939f" stroke-width="2" stroke-linecap="round" style="flex:none"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+                  <input value="{{ v.txQuery }}" onChange="{{ h.txQuery }}" placeholder="Search transactions" style="flex:1;min-width:0;border:0;background:transparent;font:500 14px Manrope,sans-serif;color:#14181f">
+                </div>
+                <div style="display:flex;gap:10px;margin-top:12px">
+                  <button onClick="{{ a.quickIn }}" style="flex:1;display:flex;align-items:center;justify-content:center;gap:7px;height:48px;border:0;border-radius:14px;background:#e6f4ec;color:#0f6b45;font:700 13.5px Manrope,sans-serif;cursor:pointer" style-hover="background:#d7ecdf">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg>Stock in
+                  </button>
+                  <button onClick="{{ a.quickOut }}" style="flex:1;display:flex;align-items:center;justify-content:center;gap:7px;height:48px;border:0;border-radius:14px;background:#fbe9e7;color:#a52f26;font:700 13.5px Manrope,sans-serif;cursor:pointer" style-hover="background:#f6dcd8">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"></path><path d="m5 12 7 7 7-7"></path></svg>Stock out
+                  </button>
+                </div>
+              </div>
+
+              <div style="padding:18px 16px 24px">
+                <h2 style="margin:0 0 10px;font:800 15px Manrope,sans-serif;color:#14181f">Recent transactions</h2>
+                <div style="display:flex;flex-direction:column;gap:10px">
+                  <sc-for list="{{ txList }}" as="t" hint-placeholder-count="5">
+                    <div style="display:flex;align-items:center;gap:12px;background:#ffffff;border:1px solid #e6e9ee;border-left:4px solid {{ t.fg }};border-radius:16px;padding:12px 13px">
+                      <div style="flex:1;min-width:0">
+                        <div style="font:700 13.5px Manrope,sans-serif;color:#14181f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.name }}</div>
+                        <div style="display:flex;align-items:center;gap:7px;margin-top:5px">
+                          <span style="font:700 10.5px Manrope,sans-serif;color:{{ t.fg }};background:{{ t.tint }};border-radius:6px;padding:3px 6px">{{ t.typeLabel }}</span>
+                          <span style="font:500 11.5px Manrope,sans-serif;color:#8b939f">{{ t.meta }}</span>
+                        </div>
+                      </div>
+                      <div style="text-align:right">
+                        <div style="font:800 15px Manrope,sans-serif;color:{{ t.fg }};letter-spacing:-0.01em">{{ t.qtyLabel }}</div>
+                        <div style="font:500 11px Manrope,sans-serif;color:#8b939f;margin-top:3px">{{ t.remainLabel }}</div>
+                      </div>
+                    </div>
+                  </sc-for>
+                  <sc-if value="{{ v.txEmpty }}" hint-placeholder-val="{{ false }}">
+                    <div style="text-align:center;padding:40px 20px">
+                      <div style="font:800 15px Manrope,sans-serif;color:#14181f">No transactions match</div>
+                      <div style="font:500 13px/1.5 Manrope,sans-serif;color:#8b939f;margin-top:6px">Try another product name.</div>
+                    </div>
+                  </sc-if>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isUpdate }}" hint-placeholder-val="{{ false }}">
+            <div class="sm-scroll" style="flex:1;overflow:auto;padding:18px 16px 20px">
+              <label style="display:block;font:600 12px Manrope,sans-serif;color:#5b6472;margin-bottom:8px">Product</label>
+              <select value="{{ u.productId }}" onChange="{{ h.txProduct }}" style="width:100%;height:52px;box-sizing:border-box;border:1.5px solid #e6e9ee;border-radius:14px;background:#ffffff;padding:0 12px;font:600 14.5px Manrope,sans-serif;color:#14181f;appearance:none">
+                <sc-for list="{{ options }}" as="o" hint-placeholder-count="5">
+                  <option value="{{ o.id }}">{{ o.label }}</option>
+                </sc-for>
+              </select>
+
+              <label style="display:block;font:600 12px Manrope,sans-serif;color:#5b6472;margin:18px 0 8px">Transaction type</label>
+              <div style="display:flex;gap:10px">
+                <button onClick="{{ a.setIn }}" style="flex:1;height:50px;border:1.5px solid {{ u.inBorder }};border-radius:14px;background:{{ u.inBg }};color:{{ u.inFg }};font:700 13.5px Manrope,sans-serif;cursor:pointer">Stock in</button>
+                <button onClick="{{ a.setOut }}" style="flex:1;height:50px;border:1.5px solid {{ u.outBorder }};border-radius:14px;background:{{ u.outBg }};color:{{ u.outFg }};font:700 13.5px Manrope,sans-serif;cursor:pointer">Stock out</button>
+              </div>
+
+              <label style="display:block;font:600 12px Manrope,sans-serif;color:#5b6472;margin:18px 0 8px">Quantity</label>
+              <div style="display:flex;align-items:center;gap:10px">
+                <button onClick="{{ a.dec }}" aria-label="Decrease" style="width:50px;height:50px;border:1.5px solid #d7dce4;border-radius:14px;background:#ffffff;color:#14181f;font:700 20px Manrope,sans-serif;cursor:pointer" style-hover="background:#f0f2f6">−</button>
+                <input value="{{ u.qty }}" onChange="{{ h.txQty }}" inputMode="numeric" placeholder="0" style="flex:1;min-width:0;height:50px;box-sizing:border-box;text-align:center;border:1.5px solid {{ u.qtyBorder }};border-radius:14px;background:#ffffff;font:800 18px Manrope,sans-serif;color:#14181f">
+                <button onClick="{{ a.inc }}" aria-label="Increase" style="width:50px;height:50px;border:1.5px solid #d7dce4;border-radius:14px;background:#ffffff;color:#14181f;font:700 20px Manrope,sans-serif;cursor:pointer" style-hover="background:#f0f2f6">+</button>
+              </div>
+
+              <label style="display:block;font:600 12px Manrope,sans-serif;color:#5b6472;margin:18px 0 8px">Reason</label>
+              <select value="{{ u.reason }}" onChange="{{ h.txReason }}" style="width:100%;height:50px;box-sizing:border-box;border:1.5px solid #e6e9ee;border-radius:14px;background:#ffffff;padding:0 12px;font:500 14px Manrope,sans-serif;color:#14181f;appearance:none">
+                <sc-for list="{{ u.reasons }}" as="r" hint-placeholder-count="4">
+                  <option value="{{ r }}">{{ r }}</option>
+                </sc-for>
+              </select>
+
+              <label style="display:block;font:600 12px Manrope,sans-serif;color:#5b6472;margin:16px 0 8px">Notes</label>
+              <textarea value="{{ u.notes }}" onChange="{{ h.txNotes }}" rows="2" placeholder="Optional" style="width:100%;box-sizing:border-box;border:1.5px solid #e6e9ee;border-radius:14px;background:#ffffff;padding:12px 14px;font:500 14px/1.5 Manrope,sans-serif;color:#14181f;resize:none"></textarea>
+
+              <div style="display:flex;align-items:center;gap:14px;background:#ffffff;border:1px solid #e6e9ee;border-radius:18px;padding:16px;margin-top:20px">
+                <div style="flex:1">
+                  <div style="font:600 11px Manrope,sans-serif;color:#8b939f">Current stock</div>
+                  <div style="font:800 22px Manrope,sans-serif;color:#14181f;margin-top:5px;letter-spacing:-0.02em">{{ u.current }}</div>
+                </div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c3cbd8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+                <div style="flex:1;text-align:right">
+                  <div style="font:600 11px Manrope,sans-serif;color:#8b939f">After update</div>
+                  <div style="font:800 22px Manrope,sans-serif;color:{{ u.afterFg }};margin-top:5px;letter-spacing:-0.02em">{{ u.after }}</div>
+                </div>
+              </div>
+
+              <sc-if value="{{ u.error }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;gap:9px;align-items:flex-start;background:#fbe9e7;border-radius:14px;padding:13px 14px;margin-top:14px">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c0362c" stroke-width="2" stroke-linecap="round" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>
+                  <span style="font:600 13px/1.45 Manrope,sans-serif;color:#8f2a22">{{ u.error }}</span>
+                </div>
+              </sc-if>
+            </div>
+            <div style="flex:none;padding:12px 16px 16px;background:#ffffff;border-top:1px solid #e6e9ee">
+              <button onClick="{{ a.updateStock }}" style="width:100%;height:52px;border:0;border-radius:14px;background:#2b54d3;color:#ffffff;font:700 15px Manrope,sans-serif;cursor:pointer" style-hover="background:#2444b0">Update stock</button>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isProfile }}" hint-placeholder-val="{{ false }}">
+            <div class="sm-scroll" style="flex:1;overflow:auto">
+              <div style="background:#ffffff;padding:26px 20px 24px;border-bottom:1px solid #e6e9ee;display:flex;flex-direction:column;align-items:center;text-align:center">
+                <div style="width:76px;height:76px;border-radius:50%;background:#dbe4fb;color:#2444b0;display:flex;align-items:center;justify-content:center;font:800 25px Manrope,sans-serif">RK</div>
+                <div style="font:800 20px Manrope,sans-serif;color:#14181f;margin-top:14px;letter-spacing:-0.02em">Ravi Kumar</div>
+                <div style="font:500 13px Manrope,sans-serif;color:#5b6472;margin-top:4px">ravi@sharmastores.in</div>
+                <span style="margin-top:12px;font:700 11px Manrope,sans-serif;color:#2444b0;background:#dbe4fb;border-radius:8px;padding:5px 10px">Owner</span>
+              </div>
+              <div style="padding:16px">
+                <div style="background:#ffffff;border:1px solid #e6e9ee;border-radius:18px;overflow:hidden">
+                  <button onClick="{{ a.stub }}" style="width:100%;display:flex;align-items:center;gap:12px;background:transparent;border:0;padding:16px 15px;cursor:pointer;text-align:left" style-hover="background:#f5f6f8">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#5b6472" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M5 21c0-4 3.2-6 7-6s7 2 7 6"></path></svg>
+                    <span style="flex:1;font:600 14.5px Manrope,sans-serif;color:#14181f">Edit profile</span>
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#c3cbd8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg>
+                  </button>
+                  <button onClick="{{ a.stub }}" style="width:100%;display:flex;align-items:center;gap:12px;background:transparent;border:0;border-top:1px solid #f0f2f6;padding:16px 15px;cursor:pointer;text-align:left" style-hover="background:#f5f6f8">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#5b6472" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5"></rect><path d="M8 10V7.5a4 4 0 0 1 8 0V10"></path></svg>
+                    <span style="flex:1;font:600 14.5px Manrope,sans-serif;color:#14181f">Change password</span>
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#c3cbd8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg>
+                  </button>
+                </div>
+                <button onClick="{{ a.askLogout }}" style="width:100%;height:52px;margin-top:14px;border:1.5px solid #f1d3cf;border-radius:16px;background:#ffffff;color:#a52f26;font:700 14px Manrope,sans-serif;cursor:pointer" style-hover="background:#fbe9e7">Log out</button>
+                <p style="text-align:center;font:500 11.5px Manrope,sans-serif;color:#a4acb8;margin:18px 0 0">StockMate · prototype build 0.9</p>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ showNav }}" hint-placeholder-val="{{ false }}">
+            <div style="flex:none;display:flex;background:#ffffff;border-top:1px solid #e6e9ee;padding:8px 6px 10px">
+              <button onClick="{{ a.goDashboard }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;background:transparent;border:0;padding:6px 0;cursor:pointer;color:{{ nav.dash }}">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"></path><path d="M6 10v10h12V10"></path></svg>
+                <sc-if value="{{ showNavLabels }}" hint-placeholder-val="{{ true }}"><span style="font:700 10.5px Manrope,sans-serif">Dashboard</span></sc-if>
+              </button>
+              <button onClick="{{ a.goProducts }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;background:transparent;border:0;padding:6px 0;cursor:pointer;color:{{ nav.prod }}">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8 12 4l8 4v8l-8 4-8-4z"></path><path d="M4 8l8 4 8-4"></path><path d="M12 12v8"></path></svg>
+                <sc-if value="{{ showNavLabels }}" hint-placeholder-val="{{ true }}"><span style="font:700 10.5px Manrope,sans-serif">Products</span></sc-if>
+              </button>
+              <button onClick="{{ a.goStock }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;background:transparent;border:0;padding:6px 0;cursor:pointer;color:{{ nav.stock }}">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 17V7"></path><path d="m4.5 10.5 3.5-3.5 3.5 3.5"></path><path d="M16 7v10"></path><path d="m12.5 13.5 3.5 3.5 3.5-3.5"></path></svg>
+                <sc-if value="{{ showNavLabels }}" hint-placeholder-val="{{ true }}"><span style="font:700 10.5px Manrope,sans-serif">Stock</span></sc-if>
+              </button>
+              <button onClick="{{ a.goProfile }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;background:transparent;border:0;padding:6px 0;cursor:pointer;color:{{ nav.profile }}">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"></circle><path d="M5.5 20c0-3.6 2.9-5.6 6.5-5.6s6.5 2 6.5 5.6"></path></svg>
+                <sc-if value="{{ showNavLabels }}" hint-placeholder-val="{{ true }}"><span style="font:700 10.5px Manrope,sans-serif">Profile</span></sc-if>
+              </button>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ v.filterOpen }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute;inset:0;background:rgba(20,24,31,0.34);display:flex;flex-direction:column;justify-content:flex-end;animation:sm-fade .16s ease-out">
+          <div onClick="{{ a.closeFilter }}" style="flex:1"></div>
+          <div style="background:#ffffff;border-radius:24px 24px 0 0;padding:20px 16px 22px;animation:sm-up .2s cubic-bezier(.2,.8,.2,1)">
+            <div style="width:38px;height:4px;border-radius:2px;background:#e6e9ee;margin:0 auto 16px"></div>
+            <h3 style="margin:0 0 14px;font:800 17px Manrope,sans-serif;color:#14181f">Filter by status</h3>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <sc-for list="{{ filters }}" as="fo" hint-placeholder-count="4">
+                <button onClick="{{ fo.pick }}" style="display:flex;align-items:center;gap:11px;height:50px;border:1.5px solid {{ fo.border }};border-radius:14px;background:{{ fo.bg }};padding:0 14px;cursor:pointer;text-align:left">
+                  <span style="width:9px;height:9px;border-radius:50%;background:{{ fo.dot }}"></span>
+                  <span style="flex:1;font:700 14px Manrope,sans-serif;color:#14181f">{{ fo.label }}</span>
+                  <span style="font:600 12.5px Manrope,sans-serif;color:#8b939f">{{ fo.count }}</span>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ v.logoutOpen }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute;inset:0;background:rgba(20,24,31,0.34);display:flex;align-items:center;justify-content:center;padding:26px;animation:sm-fade .16s ease-out">
+          <div style="background:#ffffff;border-radius:22px;padding:22px;width:100%;animation:sm-up .2s cubic-bezier(.2,.8,.2,1)">
+            <h3 style="margin:0;font:800 18px Manrope,sans-serif;color:#14181f">Log out of StockMate?</h3>
+            <p style="margin:8px 0 20px;font:500 13.5px/1.5 Manrope,sans-serif;color:#5b6472">You'll need to sign in again to manage your inventory.</p>
+            <div style="display:flex;gap:10px">
+              <button onClick="{{ a.cancelLogout }}" style="flex:1;height:46px;border:1.5px solid #d7dce4;border-radius:13px;background:#ffffff;color:#14181f;font:700 13.5px Manrope,sans-serif;cursor:pointer" style-hover="background:#f0f2f6">Stay</button>
+              <button onClick="{{ a.logout }}" style="flex:1;height:46px;border:0;border-radius:13px;background:#c0362c;color:#ffffff;font:700 13.5px Manrope,sans-serif;cursor:pointer" style-hover="background:#a52f26">Log out</button>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ v.toast }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute;top:14px;left:14px;right:14px;display:flex;align-items:center;gap:10px;background:#14181f;border-radius:14px;padding:13px 14px;box-shadow:0 12px 30px rgba(20,24,31,0.3);animation:sm-toast .22s cubic-bezier(.2,.8,.2,1)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7ee0ac" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="m4 12.5 5 5L20 6.5"></path></svg>
+          <span style="font:600 13px/1.4 Manrope,sans-serif;color:#ffffff">{{ v.toast }}</span>
+        </div>
+      </sc-if>
+
+    </div>
+  </x-import>
+
+  <p style="width:428px;max-width:100%;margin:0;font:500 12px/1.6 Manrope,sans-serif;color:#7d858f;text-wrap:pretty">Log in with any email · tap products, filters, stock in/out and the form to see validation, empty and success states.</p>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:480,&quot;height&quot;:1010},&quot;startScreen&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;login&quot;,&quot;dashboard&quot;,&quot;products&quot;,&quot;details&quot;,&quot;form&quot;,&quot;stock&quot;,&quot;update&quot;,&quot;profile&quot;],&quot;default&quot;:&quot;login&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Prototype&quot;},&quot;showNavLabels&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Prototype&quot;},&quot;showLowStockBanner&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Prototype&quot;},&quot;currency&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;₹&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Prototype&quot;}}">
+const CUR = '\u20b9';
+const INK = '#14181f', MUTED = '#5b6472', LINE = '#e6e9ee';
+const OK = '#0f6b45', OKB = '#e6f4ec';
+const WARN = '#7a5100', WARNB = '#fdf1dc';
+const BAD = '#a52f26', BADB = '#fbe9e7';
+const ACC = '#2b54d3', ACCB = '#dbe4fb';
+
+const SEED = [
+  { id: 'p1', name: 'Coca Cola 500ml', sku: 'COKE500', category: 'Beverages', price: 40, stock: 120, min: 24, desc: 'Chilled carbonated soft drink in a 500ml PET bottle. Sold loose and by the case of 24.' },
+  { id: 'p2', name: 'Pepsi 500ml', sku: 'PEPSI500', category: 'Beverages', price: 40, stock: 8, min: 24, desc: 'Carbonated soft drink, 500ml bottle. Moves fastest on weekends — keep two cases in reserve.' },
+  { id: 'p3', name: 'Mineral Water 1L', sku: 'WATER1L', category: 'Water', price: 25, stock: 0, min: 48, desc: 'Packaged drinking water, 1 litre bottle. Reorder from the local distributor every Monday.' },
+  { id: 'p4', name: 'Orange Juice 1L', sku: 'JUICE1L', category: 'Juices', price: 110, stock: 36, min: 12, desc: 'No-added-sugar orange juice, 1 litre carton. Refrigerated shelf, short shelf life.' },
+  { id: 'p5', name: 'Energy Drink 250ml', sku: 'ENRG250', category: 'Beverages', price: 99, stock: 14, min: 18, desc: 'Caffeinated energy drink in a 250ml can. Front counter display.' },
+  { id: 'p6', name: 'Lemon Iced Tea 400ml', sku: 'ICTEA400', category: 'Beverages', price: 35, stock: 64, min: 20, desc: 'Lightly sweetened lemon iced tea, 400ml bottle.' },
+  { id: 'p7', name: 'Soda Water 750ml', sku: 'SODA750', category: 'Mixers', price: 45, stock: 5, min: 15, desc: 'Plain soda water, 750ml glass bottle. Returnable crate.' }
+];
+
+const TX = [
+  { id: 't1', pid: 'p1', type: 'in', qty: 20, when: 'Today, 10:24 AM', day: 'today', reason: 'Purchase', remaining: 120 },
+  { id: 't2', pid: 'p2', type: 'out', qty: 5, when: 'Today, 9:10 AM', day: 'today', reason: 'Sale', remaining: 8 },
+  { id: 't3', pid: 'p3', type: 'out', qty: 12, when: 'Today, 8:35 AM', day: 'today', reason: 'Sale', remaining: 0 },
+  { id: 't4', pid: 'p6', type: 'in', qty: 50, when: 'Today, 8:02 AM', day: 'today', reason: 'Purchase', remaining: 64 },
+  { id: 't5', pid: 'p4', type: 'out', qty: 6, when: 'Yesterday, 6:48 PM', day: 'prev', reason: 'Sale', remaining: 36 },
+  { id: 't6', pid: 'p5', type: 'in', qty: 24, when: 'Aug 18, 11:15 AM', day: 'prev', reason: 'Purchase', remaining: 14 },
+  { id: 't7', pid: 'p7', type: 'out', qty: 10, when: 'Aug 15, 4:30 PM', day: 'prev', reason: 'Damaged', remaining: 5 }
+];
+
+const BARS = {
+  details: 'Product details', form: 'Product', update: 'Update stock'
+};
+
+function statusOf(p) {
+  if (p.stock <= 0) return { status: 'Out of stock', statusFg: BAD, statusBg: BADB };
+  if (p.stock <= p.min) return { status: 'Low stock', statusFg: WARN, statusBg: WARNB };
+  return { status: 'In stock', statusFg: OK, statusBg: OKB };
+}
+function initials(name) {
+  return name.split(' ').filter(w => /[a-z]/i.test(w[0] || '')).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+}
+function money(n) { return CUR + Number(n).toLocaleString('en-IN'); }
+
+class Component extends DCLogic {
+  state = {
+    screen: null, stack: [],
+    email: 'ravi@sharmastores.in', pass: '', showPass: false, loginError: '',
+    query: '', filter: 'All', filterOpen: false, txQuery: '',
+    selectedId: 'p1', formMode: 'add', form: null, errors: {},
+    txType: 'in', txPid: 'p1', txQty: '', txReason: 'Purchase', txNotes: '', txError: '',
+    logoutOpen: false, toast: '',
+    products: SEED.map(p => ({ ...p })), txs: TX.slice()
+  };
+
+  componentWillUnmount() { clearTimeout(this._t); }
+
+  screen() { return this.state.screen || (this.props.startScreen || 'login'); }
+
+  flash(msg) {
+    clearTimeout(this._t);
+    this.setState({ toast: msg });
+    this._t = setTimeout(() => this.setState({ toast: '' }), 2600);
+  }
+  go(screen, extra) {
+    const cur = this.screen();
+    this.setState({ screen, stack: [...this.state.stack, cur], filterOpen: false, ...(extra || {}) });
+  }
+  back = () => {
+    const stack = this.state.stack.slice();
+    const prev = stack.pop() || 'dashboard';
+    this.setState({ screen: prev, stack, txError: '', errors: {} });
+  };
+
+  blankForm() {
+    return { id: null, name: '', sku: '', category: 'Beverages', price: '', stock: '', min: '', desc: '' };
+  }
+  selected() {
+    return this.state.products.find(p => p.id === this.state.selectedId) || this.state.products[0];
+  }
+
+  saveProduct = () => {
+    const f = this.state.form || this.blankForm();
+    const errors = {};
+    if (!f.name.trim()) errors.name = 'Product name is required.';
+    if (!f.sku.trim()) errors.sku = 'SKU is required.';
+    else if (this.state.products.some(p => p.sku.toLowerCase() === f.sku.trim().toLowerCase() && p.id !== f.id)) errors.sku = 'That SKU is already used by another product.';
+    if (!String(f.price).trim() || isNaN(Number(f.price)) || Number(f.price) <= 0) errors.price = 'Enter a selling price greater than 0.';
+    if (Object.keys(errors).length) { this.setState({ errors }); return; }
+
+    const rec = {
+      id: f.id || 'p' + (this.state.products.length + 1 + Date.now() % 1000),
+      name: f.name.trim(), sku: f.sku.trim().toUpperCase(), category: f.category,
+      price: Number(f.price), stock: Number(f.stock) || 0, min: Number(f.min) || 0,
+      desc: f.desc.trim() || 'No description yet.'
+    };
+    const products = f.id
+      ? this.state.products.map(p => (p.id === f.id ? rec : p))
+      : [rec, ...this.state.products];
+    const stack = this.state.stack.slice();
+    const prev = stack.pop() || 'products';
+    this.setState({ products, errors: {}, screen: prev, stack, selectedId: rec.id });
+    this.flash(f.id ? rec.name + ' updated' : rec.name + ' added to inventory');
+  };
+
+  updateStock = () => {
+    const { txPid, txType, txQty, txReason, txNotes } = this.state;
+    const p = this.state.products.find(x => x.id === txPid);
+    const qty = Number(txQty);
+    if (!txQty || isNaN(qty) || qty <= 0) { this.setState({ txError: 'Enter a quantity of at least 1.' }); return; }
+    if (txType === 'out' && qty > p.stock) {
+      this.setState({ txError: 'Only ' + p.stock + ' units of ' + p.name + ' are available. Reduce the quantity.' });
+      return;
+    }
+    const next = txType === 'in' ? p.stock + qty : p.stock - qty;
+    const products = this.state.products.map(x => (x.id === p.id ? { ...x, stock: next } : x));
+    const tx = { id: 'n' + Date.now(), pid: p.id, type: txType, qty, when: 'Today, just now', day: 'today', reason: txReason, remaining: next, note: txNotes };
+    const stack = this.state.stack.slice();
+    const prev = stack.pop() || 'stock';
+    this.setState({ products, txs: [tx, ...this.state.txs], txQty: '', txNotes: '', txError: '', screen: prev, stack });
+    this.flash((txType === 'in' ? 'Added ' : 'Removed ') + qty + ' units · ' + p.name + ' now at ' + next);
+  };
+
+  renderVals() {
+    const s = this.state;
+    const screen = this.screen();
+    const currency = this.props.currency || CUR;
+    const products = s.products;
+    const nameOf = id => (products.find(p => p.id === id) || { name: '—' }).name;
+
+    const q = s.query.trim().toLowerCase();
+    const list = products
+      .filter(p => !q || p.name.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q))
+      .filter(p => {
+        const st = statusOf(p).status;
+        return s.filter === 'All' || st === s.filter;
+      })
+      .map(p => ({
+        ...p, ...statusOf(p),
+        initials: initials(p.name),
+        tint: p.stock <= 0 ? BADB : p.stock <= p.min ? WARNB : ACCB,
+        mono: p.stock <= 0 ? BAD : p.stock <= p.min ? WARN : '#2444b0',
+        priceLabel: currency + p.price,
+        stockLabel: p.stock + ' in stock',
+        open: () => this.go('details', { selectedId: p.id })
+      }));
+
+    const low = products.filter(p => p.stock > 0 && p.stock <= p.min).length;
+    const out = products.filter(p => p.stock <= 0).length;
+    const todays = s.txs.filter(t => t.day === 'today');
+
+    const sel = this.selected();
+    const selHist = s.txs.filter(t => t.pid === sel.id).slice(0, 4).map(t => ({
+      when: t.when.split(',')[0], reason: t.reason,
+      fg: t.type === 'in' ? OK : BAD,
+      qtyLabel: (t.type === 'in' ? '+' : '−') + t.qty
+    }));
+
+    const tq = s.txQuery.trim().toLowerCase();
+    const txList = s.txs.filter(t => !tq || nameOf(t.pid).toLowerCase().includes(tq)).slice(0, 8).map(t => ({
+      name: nameOf(t.pid),
+      typeLabel: t.type === 'in' ? 'STOCK IN' : 'STOCK OUT',
+      fg: t.type === 'in' ? OK : BAD,
+      tint: t.type === 'in' ? OKB : BADB,
+      qtyLabel: (t.type === 'in' ? '+' : '−') + t.qty,
+      meta: t.when + ' · ' + t.reason,
+      remainLabel: t.remaining + ' left'
+    }));
+
+    const f = s.form || this.blankForm();
+    const err = s.errors;
+    const txP = products.find(p => p.id === s.txPid) || products[0];
+    const qty = Number(s.txQty) || 0;
+    const after = s.txType === 'in' ? txP.stock + qty : txP.stock - qty;
+    const okOut = s.txType === 'out' && after < 0;
+
+    const counts = {
+      All: products.length,
+      'In stock': products.filter(p => p.stock > p.min).length,
+      'Low stock': low,
+      'Out of stock': out
+    };
+    const dots = { All: '#c3cbd8', 'In stock': OK, 'Low stock': '#d08a00', 'Out of stock': BAD };
+    const filters = ['All', 'In stock', 'Low stock', 'Out of stock'].map(label => ({
+      label, count: counts[label] + (label === 'All' ? ' products' : ''),
+      dot: dots[label],
+      border: s.filter === label ? ACC : LINE,
+      bg: s.filter === label ? '#f6f8fe' : '#ffffff',
+      pick: () => this.setState({ filter: label, filterOpen: false })
+    }));
+
+    const navColor = k => (screen === k ? ACC : '#98a0ac');
+    const set = (k) => e => this.setState({ [k]: e.target.value, loginError: '', txError: '' });
+    const setF = k => e => this.setState({ form: { ...f, [k]: e.target.value } });
+
+    return {
+      currency,
+      showNavLabels: this.props.showNavLabels !== false,
+      showLowStockBanner: this.props.showLowStockBanner !== false && (low + out) > 0,
+      isLogin: screen === 'login',
+      isApp: screen !== 'login',
+      isDashboard: screen === 'dashboard',
+      isProducts: screen === 'products',
+      isDetails: screen === 'details',
+      isForm: screen === 'form',
+      isStock: screen === 'stock',
+      isUpdate: screen === 'update',
+      isProfile: screen === 'profile',
+      showNav: ['dashboard', 'products', 'stock', 'profile'].includes(screen),
+      bar: {
+        back: ['details', 'form', 'update'].includes(screen),
+        title: screen === 'form' ? (s.formMode === 'edit' ? 'Edit product' : 'Add product') : (BARS[screen] || '')
+      },
+      nav: { dash: navColor('dashboard'), prod: navColor('products'), stock: navColor('stock'), profile: navColor('profile') },
+      stats: {
+        products: products.length,
+        stock: products.reduce((n, p) => n + p.stock, 0),
+        low: low + out,
+        today: todays.length,
+        inToday: todays.filter(t => t.type === 'in').reduce((n, t) => n + t.qty, 0),
+        outToday: todays.filter(t => t.type === 'out').reduce((n, t) => n + t.qty, 0),
+        lowLabel: (low + out) + ' products need restocking'
+      },
+      activity: s.txs.slice(0, 4).map(t => ({
+        name: nameOf(t.pid),
+        sign: t.type === 'in' ? '+' : '−',
+        fg: t.type === 'in' ? OK : BAD,
+        tint: t.type === 'in' ? OKB : BADB,
+        qtyLabel: (t.type === 'in' ? '+' : '−') + t.qty,
+        meta: t.when + ' · ' + t.remaining + ' left'
+      })),
+      list,
+      filters,
+      txList,
+      options: products.map(p => ({ id: p.id, label: p.name + '  ·  ' + p.stock + ' in stock' })),
+      d: {
+        ...sel, ...statusOf(sel),
+        priceLabel: money(sel.price), history: selHist
+      },
+      f: {
+        ...f,
+        nameError: err.name || '', skuError: err.sku || '', priceError: err.price || '',
+        nameBorder: err.name ? '#e0a49d' : LINE,
+        skuBorder: err.sku ? '#e0a49d' : LINE,
+        priceBorder: err.price ? '#e0a49d' : LINE
+      },
+      u: {
+        productId: s.txPid, qty: s.txQty, reason: s.txReason, notes: s.txNotes,
+        reasons: s.txType === 'in' ? ['Purchase', 'Return from customer', 'Stock correction'] : ['Sale', 'Damaged', 'Expired', 'Stock correction'],
+        current: txP.stock,
+        after: okOut ? '—' : after,
+        afterFg: okOut ? BAD : s.txType === 'in' ? OK : INK,
+        error: s.txError,
+        qtyBorder: s.txError ? '#e0a49d' : LINE,
+        inBg: s.txType === 'in' ? OKB : '#ffffff', inFg: s.txType === 'in' ? OK : MUTED, inBorder: s.txType === 'in' ? '#b6ddc7' : LINE,
+        outBg: s.txType === 'out' ? BADB : '#ffffff', outFg: s.txType === 'out' ? BAD : MUTED, outBorder: s.txType === 'out' ? '#eec6c1' : LINE
+      },
+      v: {
+        email: s.email, pass: s.pass, passType: s.showPass ? 'text' : 'password',
+        loginError: s.loginError, query: s.query, txQuery: s.txQuery,
+        resultLabel: list.length + ' of ' + products.length + ' products' + (s.filter === 'All' ? '' : ' · ' + s.filter),
+        empty: list.length === 0, txEmpty: txList.length === 0,
+        filterOpen: s.filterOpen, logoutOpen: s.logoutOpen, toast: s.toast
+      },
+      h: {
+        email: set('email'), pass: set('pass'), query: set('query'), txQuery: set('txQuery'),
+        fName: setF('name'), fSku: setF('sku'), fCat: setF('category'), fPrice: setF('price'),
+        fStock: setF('stock'), fMin: setF('min'), fDesc: setF('desc'),
+        txQty: set('txQty'), txReason: set('txReason'), txNotes: set('txNotes'),
+        txProduct: e => this.setState({ txPid: e.target.value, txError: '' })
+      },
+      a: {
+        togglePass: () => this.setState({ showPass: !s.showPass }),
+        forgot: e => { e.preventDefault(); this.flash('Reset link sent to ' + (s.email || 'your email')); },
+        login: () => {
+          if (!s.email.trim() || s.pass.trim().length < 4) {
+            this.setState({ loginError: 'Enter your email and a password of at least 4 characters.' });
+            return;
+          }
+          this.setState({ screen: 'dashboard', stack: [], loginError: '' });
+          this.flash('Welcome back, Ravi');
+        },
+        back: this.back,
+        goDashboard: () => this.setState({ screen: 'dashboard', stack: [] }),
+        goProducts: () => this.setState({ screen: 'products', stack: [] }),
+        goStock: () => this.setState({ screen: 'stock', stack: [] }),
+        goProfile: () => this.setState({ screen: 'profile', stack: [] }),
+        goLowStock: () => this.go('products', { filter: 'Low stock', query: '' }),
+        openFilter: () => this.setState({ filterOpen: true }),
+        closeFilter: () => this.setState({ filterOpen: false }),
+        clearSearch: () => this.setState({ query: '', filter: 'All' }),
+        startAdd: () => this.go('form', { formMode: 'add', form: this.blankForm(), errors: {} }),
+        startEdit: () => this.go('form', {
+          formMode: 'edit', errors: {},
+          form: { ...sel, price: String(sel.price), stock: String(sel.stock), min: String(sel.min) }
+        }),
+        saveProduct: this.saveProduct,
+        detailIn: () => this.go('update', { txType: 'in', txPid: sel.id, txQty: '', txReason: 'Purchase', txError: '' }),
+        detailOut: () => this.go('update', { txType: 'out', txPid: sel.id, txQty: '', txReason: 'Sale', txError: '' }),
+        quickIn: () => this.go('update', { txType: 'in', txQty: '', txReason: 'Purchase', txError: '' }),
+        quickOut: () => this.go('update', { txType: 'out', txQty: '', txReason: 'Sale', txError: '' }),
+        setIn: () => this.setState({ txType: 'in', txReason: 'Purchase', txError: '' }),
+        setOut: () => this.setState({ txType: 'out', txReason: 'Sale', txError: '' }),
+        inc: () => this.setState({ txQty: String((Number(s.txQty) || 0) + 1), txError: '' }),
+        dec: () => this.setState({ txQty: String(Math.max(0, (Number(s.txQty) || 0) - 1)), txError: '' }),
+        updateStock: this.updateStock,
+        askLogout: () => this.setState({ logoutOpen: true }),
+        cancelLogout: () => this.setState({ logoutOpen: false }),
+        logout: () => this.setState({ screen: 'login', stack: [], logoutOpen: false, pass: '' }),
+        stub: () => this.flash('Not part of this prototype'),
+        photo: () => this.flash('Photo picker opens on device')
+      }
+    };
+  }
+}
+
+</script>
+</body>
+</html>

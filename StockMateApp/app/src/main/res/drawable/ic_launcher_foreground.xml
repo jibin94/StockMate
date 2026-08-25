@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- StockMate mark: exact glyph from the approved icon spec (24x24 viewBox), scaled 2.25x and
+     centered on the 108dp adaptive-icon canvas at the same 2:1 container:glyph ratio the spec
+     uses (96px badge / 48px glyph) — comfortably inside the safe zone (66dp circle centered in
+     the 108dp canvas). Mirrors the standalone drawable/ic_stockmate_mark.xml used in app UI. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M33.75,43.875 L54,33.75 L74.25,43.875 L74.25,64.125 L54,74.25 L33.75,64.125 Z
+                           M33.75,43.875 L54,54 L74.25,43.875 M54,54 L54,74.25"
+        android:strokeColor="#2B54D3"
+        android:strokeWidth="3.825"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000" />
+</vector>

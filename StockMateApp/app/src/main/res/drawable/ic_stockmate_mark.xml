@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- StockMate brand mark: exact glyph from the approved icon spec (24x24 viewBox, 1.7 stroke,
+     rendered at 48x48 inside a 96x96 white badge). Tightly cropped to its own viewport (unlike
+     drawable/ic_launcher_foreground.xml, which is the same shape padded to fit the adaptive-icon
+     safe zone) so it can be dropped straight into UI — e.g. the splash screen's icon badge. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M3,7.5 L12,3 L21,7.5 L21,16.5 L12,21 L3,16.5 Z M3,7.5 L12,12 L21,7.5 M12,12 L12,21"
+        android:strokeColor="#2B54D3"
+        android:strokeWidth="1.7"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000" />
+</vector>

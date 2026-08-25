@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: stockmate-backend
+  jackson:
+    default-property-inclusion: non_null
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/stockmate}
+
+server:
+  port: ${SERVER_PORT:8080}
+
+stockmate:
+  jwt:
+    # HS256 secret. Override via env var in every environment beyond local dev.
+    secret: ${JWT_SECRET:dev-only-change-me-dev-only-change-me-32bytes}
+    expiration-seconds: ${JWT_EXPIRATION_SECONDS:86400}
+  admin:
+    # Seeded on first boot if no user with this email exists yet (see AdminUserSeeder).
+    email: ${ADMIN_EMAIL:admin@stockmate.local}
+    password: ${ADMIN_PASSWORD:admin1234}
+    name: ${ADMIN_NAME:Admin}
+
+logging:
+  level:
+    com.jibin.stockmate: INFO
